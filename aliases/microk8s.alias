@@ -1,0 +1,1 @@
+alias mkubectl='microk8s kubectl'

@@ -18,9 +18,10 @@ function __create_python_virtualenv_with_specific_python_version() {
   PYTHON_VERSION="`echo \"$PYTHON_VERSION\" | sed 's@[./\\]@_@g'`"
   VENV_NAME="${VENV_NAME}${PYTHON_VERSION}"
 
-  local PYTHON_BIN_PATH="~/.pyenv/versions/${ORIGINAL_PYTHON_VERSION}/bin/python"
+  local PYTHON_BIN_PATH="${PYENV_ROOT:-$HOME/.pyenv}/versions/${ORIGINAL_PYTHON_VERSION}/bin/python"
   [[ ! -x "$PYTHON_BIN_PATH" ]] && PYTHON_BIN_PATH=$(which python)
 
-  virtualenv --python=$PYTHON_BIN_PATH $VENV_NAME
-  virtualenv --relocatable $VENV_NAME
+  virtualenv --python="$PYTHON_BIN_PATH" "$VENV_NAME"
 }
+
+alias cookiecutter-project='cookiecutter https://github.com/audreyfeldroy/cookiecutter-pypackage.git'

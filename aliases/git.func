@@ -14,7 +14,7 @@ function __mygit_helper_target_branch()
       BRANCH=staging
       ;;
 
-    [last])
+    l|last)
       [ -z "$MGIT_PREV_BRANCH" ] && echo 'No previous branch recorded' && return 0
       BRANCH=$MGIT_PREV_BRANCH
       ;;
@@ -37,15 +37,23 @@ function _mygit_checkout()
 {
   [ -z "$1" ] && echo 'No branch/shortcut given!' && return 0
 
-  __mygit_helper_target_branch $1
-  [ -z "$MGIT_TARGET_BRANCH" ] || git checkout "$MGIT_TARGET_BRANCH" >/dev/null 2>&1
+  __mygit_helper_target_branch "$1"
+  [ -z "$MGIT_TARGET_BRANCH" ] || git checkout "$MGIT_TARGET_BRANCH"
 }
 
 function _mygit_pull_branch()
 {
-  [ -z "$1" ] || _mygit_checkout "$1"
-  _mygit_fetch_pull
-  [ -z "$1" ] || _mygit_checkout l
+  if [[ -z "${1:-}" ]]; then
+    _mygit_fetch_pull
+    return
+  fi
+
+  local previous_branch pull_status=0
+  previous_branch=$(git symbolic-ref --quiet --short HEAD) || return
+  _mygit_checkout "$1" || return
+  _mygit_fetch_pull || pull_status=$?
+  git checkout "$previous_branch" || return
+  return "$pull_status"
 }
 
 function _mygit_fetch_pull()

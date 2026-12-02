@@ -5,3 +5,4 @@ alias kubectl-testing="kubectl --kubeconfig=$HOME/.kube/config.testing"
 
 alias kubectl-prod="kubectl --kubeconfig=$HOME/.kube/config.prod"
 alias kubectl-env-prod="kubectl --kubeconfig=$HOME/.kube/config.prod -n production"
+

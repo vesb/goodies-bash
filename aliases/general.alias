@@ -3,8 +3,11 @@ alias cd-dev-rb='cd ~/Development/rb/application'
 alias cd-dev-ex-rails='cd ~/Development/ruby/examples/depot'
 alias cd-dev-hm='cd ~/Development/rb/hybrid-mind'
 alias my-alias-list='echo "$DEFINED_ALIASES"'
-alias reload-aliases="source ${BASH_SOURCE[0]}"
+alias reload-aliases='source "$GOODIES_BASH_PATH/.bash_aliases"'
 alias reload-bash-profile='source ~/.bash_profile'
 alias grepc='grep --color=always'
 alias ls='ls -laFG'
 alias dirty-pages='watch -d grep -e Dirty: -e Writeback: /proc/meminfo'
+
+# Docker
+alias docker-build-cache-prune='docker builder prune -a -f && docker buildx prune -a -f'

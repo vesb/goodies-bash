@@ -2,7 +2,7 @@ set tabsize 2 # set tabulation size to 2 #cols
 set tabstospaces # set tabs to spaces when using indention
 set constantshow # enable status bar constantly
 
-##set smooth # enable smooth scrolling
+##set smooth # enable smooth scrolling - NOT AVAILABLE anymore
 set autoindent # enable indent alignment of new lines to previous ones
 set historylog # enable history for search/replaces
 #set mouse # enable mouse support

@@ -165,7 +165,7 @@ function __virtualenv_ps_custom() {
   # Get Virtual Env
   if [[ -n "$VIRTUAL_ENV" ]]; then
       # Strip out the path and just leave the env name
-      local VENV_PATH=$(shorten_path "`dirname ${VIRTUAL_ENV}`")
+      local VENV_PATH=$(shorten_path "$(dirname -- "$VIRTUAL_ENV")")
 
       VENV="${VIRTUAL_ENV##*/}"
       VENV="${VENV_PATH}${BLUE_BOLD}${VENV}${RESET_COLOR}"
@@ -176,7 +176,7 @@ function __virtualenv_ps_custom() {
 function __pyenv_ps_custom() {
   local PYTHON_VERSION
   if [[ ! -z "$VIRTUAL_ENV" ]]; then
-    local PYTHON_VERSION=`${VIRTUAL_ENV}/bin/python --version | tr '[:upper:]' '[:lower:]'`
+    local PYTHON_VERSION=$("$VIRTUAL_ENV/bin/python" --version | tr '[:upper:]' '[:lower:]')
     PYENV_VERSION="${YELLOW_BOLD}venv-${PYTHON_VERSION//[[:space:]]/_}${RESET_COLOR}"
   elif [[ `pyenv version 2>&1 | grep -c '.python-version'` -gt 0 ]]; then
     PYTHON_VERSION=`pyenv version-name 2>/dev/null`
@@ -207,4 +207,11 @@ function shorten_path() {
 
 # disable the default virtualenv prompt change
 export VIRTUAL_ENV_DISABLE_PROMPT=1
-export PROMPT_COMMAND="dynamic_prompt"
+# Preserve existing prompt hooks and avoid adding this hook twice.
+if [[ $(declare -p PROMPT_COMMAND 2>/dev/null) == 'declare -a'* ]]; then
+  if [[ ! " ${PROMPT_COMMAND[*]} " =~ [[:space:]]dynamic_prompt[[:space:]] ]]; then
+    PROMPT_COMMAND+=(dynamic_prompt)
+  fi
+elif [[ "${PROMPT_COMMAND:-}" != dynamic_prompt && "${PROMPT_COMMAND:-}" != *$'\ndynamic_prompt' ]]; then
+  PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND$'\n'}dynamic_prompt"
+fi
